@@ -27,6 +27,7 @@ public class IsCycleDirected {
     graph[3].add(new Edge(3, 0));
   }
 
+  // modified dfs
   // Time Complexity - O(V + E)
   public static boolean isCycleDirected(ArrayList<Edge> graph[], boolean visited[], int curr, boolean recStack[]) {
     recStack[curr] = true;
@@ -54,6 +55,19 @@ public class IsCycleDirected {
 
     createGraph(graph);
 
-    System.out.println(isCycleDirected(graph, new boolean[V], 0, new boolean[V])); // true
+    boolean vis[] = new boolean[V];
+    boolean rec[] = new boolean[V];
+
+    // using loop incase the graph is not connected
+    for (int i = 0; i < V; i++) {
+      if (!vis[i]) {
+        boolean isCycle = isCycleDirected(graph, vis, i, rec);
+        if (isCycle) {
+          System.out.println(isCycle);
+          break;
+        }
+      }
+    }
+
   }
 }
