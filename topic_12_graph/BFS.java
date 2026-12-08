@@ -45,7 +45,7 @@ public class BFS {
 
   // Time complexity = O(V + E)
   // Space complexity = O(V)
-  public static void bfs(ArrayList<Edge> graph[], int V, boolean visited[], int start) {
+  public static void bfs(ArrayList<Edge> graph[], boolean visited[], int start) {
     Queue<Integer> q = new LinkedList<>();
 
     q.add(start);
@@ -75,7 +75,7 @@ public class BFS {
     boolean visited[] = new boolean[V];
     for (int i = 0; i < V; i++) {
       if (visited[i] == false) {
-        bfs(graph, V, visited, i); // 0 1 2 3 4 5 6
+        bfs(graph, visited, i); // 0 1 2 3 4 5 6
       }
     }
     System.out.println();
